@@ -1,8 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     const detail = document.getElementById('book-detail');
     const listSelector = document.getElementById('list-selector');
-    const cacheBuster = `v=${Math.floor(Date.now() / 600000)}`;
-    const maxDays = 30;
     const copyToast = document.createElement('div');
     copyToast.className = 'copy-toast';
     copyToast.textContent = '已复制';
@@ -10,10 +8,10 @@ document.addEventListener('DOMContentLoaded', () => {
     let toastTimer = null;
 
     const LISTS = {
-        male_new: { name: '男频新书榜', file_key: 'male_new' },
-        male_read: { name: '男频阅读榜', file_key: 'male_read' },
-        female_new: { name: '女频新书榜', file_key: 'female_new' },
-        female_read: { name: '女频阅读榜', file_key: 'female_read' },
+        male_new: { name: '男频新书榜' },
+        male_read: { name: '男频阅读榜' },
+        female_new: { name: '女频新书榜' },
+        female_read: { name: '女频阅读榜' },
     };
 
     init();
@@ -44,84 +42,94 @@ document.addEventListener('DOMContentLoaded', () => {
                 url.searchParams.delete('list');
             }
             history.replaceState(null, '', url);
-            loadBookDetail(bookId, bookTitle, newList);
         });
 
-        await loadBookDetail(bookId, bookTitle, listKey);
+        await loadBookDetail(bookId, bookTitle);
     }
 
-    async function loadBookDetail(bookId, bookTitle, listKey) {
-        detail.innerHTML = '<div class="book-loading"><i class="ti ti-loader-2 ti-spin"></i> 加载中...</div>';
-
+    async function fetchJson(path) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), 15000);
         try {
-            const dateIndex = await fetchJson(`data/dates.json?${cacheBuster}`);
-            const allDates = (dateIndex.dates || []).slice().sort().slice(-maxDays);
-
-            // 确定要搜索的榜单列表
-            const targetLists = listKey && LISTS[listKey]
-                ? [listKey]
-                : Object.keys(LISTS);
-
-            let records = [];
-
-            for (const lk of targetLists) {
-                const fileKey = LISTS[lk].file_key;
-                const listDates = dateIndex.lists && dateIndex.lists[lk]
-                    ? dateIndex.lists[lk].dates || []
-                    : allDates;
-                const dates = listDates.slice().sort().slice(-maxDays);
-
-                const snapshots = await Promise.all(
-                    dates.map(date =>
-                        fetchJson(`data/fanqie_${fileKey}_ranks_${date.replace(/-/g, '')}.json?${cacheBuster}`)
-                            .catch(() => null)
-                    )
-                );
-                const batch = collectBookRecords(bookId, bookTitle, dates, snapshots);
-                batch.forEach(r => { r._listKey = lk; });
-                records = records.concat(batch);
-            }
-
-            if (!records.length) {
-                renderEmpty('最近 30 天榜单中没有找到这本书。');
-                return;
-            }
-
-            renderBook(records);
-        } catch (err) {
-            console.error(err);
-            renderEmpty('作品详情加载失败，请稍后刷新重试。');
+            const response = await fetch(`api/books/${path}`, { signal: controller.signal });
+            if (response.status === 404) return null;
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            return await response.json();
+        } finally {
+            clearTimeout(timer);
         }
     }
 
-    function fetchJson(url) {
-        return fetch(url).then(response => {
-            if (!response.ok) throw new Error(`Failed to load ${url}`);
-            return response.json();
-        });
+    async function readHistory(bookId, title) {
+        let ids = [bookId];
+        if (!bookId) {
+            const titles = await fetchJson('titles.json');
+            if (!titles) throw new Error('Title index unavailable');
+            ids = Object.prototype.hasOwnProperty.call(titles, title) ? titles[title] : [];
+        }
+        const histories = await Promise.all(ids.map(id => {
+            if (!/^\d+$/.test(id)) return null;
+            return fetchJson(`${id.slice(-2)}/${id}.json`);
+        }));
+        const records = [];
+        for (const history of histories) {
+            if (!history) continue;
+            for (const [date, key, category, rank, reads, profile] of history.rows) {
+                const book = history.profiles[profile];
+                if (!bookId && book.title !== title) continue;
+                records.push({ date, category, rank, readsLabel: reads || '未知',
+                    readsValue: parseReads(reads), book, _listKey: key });
+            }
+        }
+        return records.sort((a, b) => a.date.localeCompare(b.date));
     }
 
-    function collectBookRecords(bookId, bookTitle, dates, snapshots) {
-        const records = [];
-        snapshots.forEach((snapshot, snapshotIndex) => {
-            if (!snapshot || !snapshot.categories) return;
-            const date = dates[snapshotIndex];
-            snapshot.categories.forEach(cat => {
-                (cat.books || []).forEach((book, index) => {
-                    if (bookId && extractBookId(book.url) !== bookId) return;
-                    if (!bookId && book.title !== bookTitle) return;
-                    records.push({
-                        date,
-                        category: cat.name,
-                        rank: index + 1,
-                        readsLabel: book.reads || '未知',
-                        readsValue: parseReads(book.reads),
-                        book,
-                    });
-                });
-            });
-        });
-        return records.sort((a, b) => a.date.localeCompare(b.date));
+    function showPreview(bookId, listKey) {
+        try {
+            const saved = JSON.parse(sessionStorage.getItem('rank-book-preview'));
+            if (!bookId || saved?.id !== bookId || saved.list !== listKey ||
+                Date.now() - saved.saved > 600000) return false;
+            detail.innerHTML = `<section class="book-detail-hero" aria-busy="true">
+                <div class="detail-main">
+                    <span class="panel-kicker">${escapeHtml(saved.date)} · ${escapeHtml(saved.category)} · 第 ${escapeHtml(saved.rank)} 名</span>
+                    <h1>${escapeHtml(saved.book.title)}</h1>
+                    <p class="detail-author">${escapeHtml(saved.book.author)} · 在读 ${escapeHtml(saved.book.reads)}</p>
+                    <p class="detail-intro">${escapeHtml(saved.book.intro)}</p>
+                </div>
+            </section>`;
+            return true;
+        } catch { return false; }
+    }
+
+    async function loadBookDetail(bookId, bookTitle) {
+        const preview = showPreview(bookId, listSelector.value);
+        if (!preview) detail.replaceChildren();
+        const status = document.createElement('div');
+        status.className = 'book-loading';
+        status.setAttribute('role', 'status');
+        status.textContent = preview ? '正在加载排名和在读趋势…' : '正在读取作品详情…';
+        detail.appendChild(status);
+        try {
+            // Fetch all four lists for this ID once. Switching lists is local.
+            const records = await readHistory(bookId, bookTitle);
+            function renderSelection() {
+                const key = listSelector.value;
+                const selected = key ? records.filter(row => row._listKey === key) : records;
+                if (selected.length) renderBook(selected);
+                else renderEmpty('最近 30 期没有找到这本书的上榜记录。');
+            }
+            listSelector.addEventListener('change', renderSelection);
+            renderSelection();
+        } catch (error) {
+            console.error(error);
+            detail.querySelector('[aria-busy]')?.removeAttribute('aria-busy');
+            status.textContent = '趋势数据加载失败，请检查网络后重试。';
+            const retry = document.createElement('button');
+            retry.className = 'back-link';
+            retry.textContent = '重试';
+            retry.addEventListener('click', () => loadBookDetail(bookId, bookTitle));
+            status.appendChild(retry);
+        }
     }
 
     function renderBook(records) {
@@ -146,7 +154,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <p class="detail-author"><i class="ti ti-user"></i> ${escapeHtml(book.author || '未知')}</p>
                     <div class="detail-stats">
                         <span><strong>${escapeHtml(latest.readsLabel)}</strong><small>当前在读</small></span>
-                        <span><strong>${escapeHtml(formatReads(maxReads))}</strong><small>近30日峰值</small></span>
+                        <span><strong>${escapeHtml(formatReads(maxReads))}</strong><small>近30期峰值</small></span>
                         <span><strong>${records.length}</strong><small>上榜记录</small></span>
                     </div>
                     ${keywordsHtml}
@@ -161,7 +169,7 @@ document.addEventListener('DOMContentLoaded', () => {
             <section class="book-detail-grid">
                 <article class="detail-panel detail-panel-wide">
                     <span class="panel-kicker">阅读趋势</span>
-                    <h2>最近 30 天在读变化</h2>
+                    <h2>最近 30 期在读变化</h2>
                     ${renderReadsChart(chartRecords)}
                 </article>
                 <article class="detail-panel">
@@ -371,11 +379,6 @@ document.addEventListener('DOMContentLoaded', () => {
                 <a href="index.html" class="back-link"><i class="ti ti-arrow-left"></i> 返回榜单</a>
             </div>
         `;
-    }
-
-    function extractBookId(url) {
-        const match = String(url || '').match(/\/page\/(\d+)/);
-        return match ? match[1] : '';
     }
 
     function parseReads(reads) {

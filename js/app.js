@@ -496,6 +496,16 @@ document.addEventListener('DOMContentLoaded', () => {
             card.href = bookId ? `book.html?id=${encodeURIComponent(bookId)}&list=${currentListKey}` : 'javascript:void(0)';
             card.rel = 'noopener';
             card.className = 'book-card';
+            // Show the selected card immediately while its history is loading.
+            card.addEventListener('click', event => {
+                if (!bookId || event.defaultPrevented || event.target.closest('.book-copy-btn')) return;
+                try {
+                    sessionStorage.setItem('rank-book-preview', JSON.stringify({
+                        id: bookId, list: currentListKey, category: cat.name, rank, book,
+                        date: availableDates[currentDateIndex], saved: Date.now()
+                    }));
+                } catch { /* Private browsing or storage disabled. */ }
+            });
 
             let rankCls = rank === 1 ? 'rank-1' : rank === 2 ? 'rank-2' : rank === 3 ? 'rank-3' : '';
 
