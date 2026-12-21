@@ -123,6 +123,9 @@ jobs:
         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
     # ── Deploy to GitHub Pages ──────────────────────────────────────────────
+    - name: Build book histories for Pages
+      run: python3 scripts/build_books.py
+
     - name: Upload Pages artifact
       uses: actions/upload-pages-artifact@v3
       with:

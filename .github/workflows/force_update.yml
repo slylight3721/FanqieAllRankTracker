@@ -93,6 +93,9 @@ jobs:
       with:
         enablement: true
 
+    - name: Build book histories for Pages
+      run: python3 scripts/build_books.py
+
     - name: Upload Pages artifact
       uses: actions/upload-pages-artifact@v3
       with:
