@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-21",
-  "prev_date": "2026-12-19",
+  "date": "2026-12-22",
+  "prev_date": "2026-12-21",
   "types": [
     {
       "type": "all",
       "url": "api/latest/male_new/all.json",
       "category_count": 19,
-      "book_count": 533
+      "book_count": 545
     },
     {
       "type": "西方奇幻",
@@ -46,7 +46,7 @@
     {
       "type": "战神赘婿",
       "url": "api/latest/male_new/%E6%88%98%E7%A5%9E%E8%B5%98%E5%A9%BF.json",
-      "book_count": 13
+      "book_count": 15
     },
     {
       "type": "都市种田",
@@ -86,7 +86,7 @@
     {
       "type": "抗战谍战",
       "url": "api/latest/male_new/%E6%8A%97%E6%88%98%E8%B0%8D%E6%88%98.json",
-      "book_count": 30
+      "book_count": 20
     },
     {
       "type": "游戏体育",
@@ -96,7 +96,7 @@
     {
       "type": "动漫衍生",
       "url": "api/latest/male_new/%E5%8A%A8%E6%BC%AB%E8%A1%8D%E7%94%9F.json",
-      "book_count": 10
+      "book_count": 30
     },
     {
       "type": "男频衍生",
