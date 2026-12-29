@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-28",
-  "prev_date": "2026-12-26",
+  "date": "2026-12-29",
+  "prev_date": "2026-12-28",
   "types": [
     {
       "type": "all",
@@ -56,7 +56,7 @@
     {
       "type": "传统玄幻",
       "url": "api/latest/male_read/%E4%BC%A0%E7%BB%9F%E7%8E%84%E5%B9%BB.json",
-      "book_count": 30
+      "book_count": 0
     },
     {
       "type": "历史脑洞",
@@ -71,7 +71,7 @@
     {
       "type": "都市脑洞",
       "url": "api/latest/male_read/%E9%83%BD%E5%B8%82%E8%84%91%E6%B4%9E.json",
-      "book_count": 0
+      "book_count": 30
     },
     {
       "type": "玄幻脑洞",
