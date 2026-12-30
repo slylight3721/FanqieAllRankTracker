@@ -1,12 +1,12 @@
 {
-  "date": "2026-12-29",
-  "prev_date": "2026-12-28",
+  "date": "2026-12-30",
+  "prev_date": "2026-12-29",
   "types": [
     {
       "type": "all",
       "url": "api/latest/male_read/all.json",
       "category_count": 19,
-      "book_count": 540
+      "book_count": 570
     },
     {
       "type": "西方奇幻",
@@ -56,7 +56,7 @@
     {
       "type": "传统玄幻",
       "url": "api/latest/male_read/%E4%BC%A0%E7%BB%9F%E7%8E%84%E5%B9%BB.json",
-      "book_count": 0
+      "book_count": 30
     },
     {
       "type": "历史脑洞",
