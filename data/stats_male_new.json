@@ -1,178 +1,178 @@
 {
-  "date": "2026-12-30",
+  "date": "2027-01-01",
   "list_key": "male_new",
   "list_name": "男频新书榜",
   "category_reads": [
     {
       "category": "男频衍生",
-      "total_reads": 5708000,
-      "reads_str": "570.8万",
+      "total_reads": 5821000,
+      "reads_str": "582.1万",
       "book_count": 30,
-      "max_reads": 424000,
-      "min_reads": 111000,
-      "avg_reads": 190267
+      "max_reads": 414000,
+      "min_reads": 117000,
+      "avg_reads": 194033
     },
     {
       "category": "动漫衍生",
-      "total_reads": 4911000,
-      "reads_str": "491.1万",
+      "total_reads": 5066000,
+      "reads_str": "506.6万",
       "book_count": 30,
-      "max_reads": 780000,
-      "min_reads": 95000,
-      "avg_reads": 163700
+      "max_reads": 834000,
+      "min_reads": 96000,
+      "avg_reads": 168867
     },
     {
       "category": "都市高武",
-      "total_reads": 4904000,
-      "reads_str": "490.4万",
+      "total_reads": 4862000,
+      "reads_str": "486.2万",
       "book_count": 30,
-      "max_reads": 1064000,
-      "min_reads": 76000,
-      "avg_reads": 163467
+      "max_reads": 1055000,
+      "min_reads": 80000,
+      "avg_reads": 162067
     },
     {
       "category": "都市脑洞",
-      "total_reads": 4797000,
-      "reads_str": "479.7万",
+      "total_reads": 4560000,
+      "reads_str": "456.0万",
       "book_count": 30,
-      "max_reads": 461000,
-      "min_reads": 91000,
-      "avg_reads": 159900
+      "max_reads": 458000,
+      "min_reads": 89000,
+      "avg_reads": 152000
     },
     {
       "category": "都市日常",
-      "total_reads": 3470000,
-      "reads_str": "347.0万",
+      "total_reads": 3564000,
+      "reads_str": "356.4万",
       "book_count": 30,
-      "max_reads": 259000,
-      "min_reads": 54000,
-      "avg_reads": 115667
-    },
-    {
-      "category": "玄幻脑洞",
-      "total_reads": 3236000,
-      "reads_str": "323.6万",
-      "book_count": 30,
-      "max_reads": 260000,
-      "min_reads": 61000,
-      "avg_reads": 107867
+      "max_reads": 266000,
+      "min_reads": 58000,
+      "avg_reads": 118800
     },
     {
       "category": "科幻末世",
-      "total_reads": 3106000,
-      "reads_str": "310.6万",
+      "total_reads": 3190000,
+      "reads_str": "319.0万",
       "book_count": 30,
-      "max_reads": 264000,
-      "min_reads": 55000,
-      "avg_reads": 103533
+      "max_reads": 274000,
+      "min_reads": 51000,
+      "avg_reads": 106333
+    },
+    {
+      "category": "玄幻脑洞",
+      "total_reads": 3116000,
+      "reads_str": "311.6万",
+      "book_count": 30,
+      "max_reads": 244000,
+      "min_reads": 54000,
+      "avg_reads": 103867
     },
     {
       "category": "悬疑脑洞",
-      "total_reads": 2622000,
-      "reads_str": "262.2万",
+      "total_reads": 2949000,
+      "reads_str": "294.9万",
       "book_count": 30,
-      "max_reads": 215000,
-      "min_reads": 44000,
-      "avg_reads": 87400
-    },
-    {
-      "category": "历史脑洞",
-      "total_reads": 2377000,
-      "reads_str": "237.7万",
-      "book_count": 30,
-      "max_reads": 365000,
-      "min_reads": 32000,
-      "avg_reads": 79233
+      "max_reads": 250000,
+      "min_reads": 46000,
+      "avg_reads": 98300
     },
     {
       "category": "都市种田",
-      "total_reads": 2161000,
-      "reads_str": "216.1万",
+      "total_reads": 2258000,
+      "reads_str": "225.8万",
       "book_count": 30,
-      "max_reads": 274000,
+      "max_reads": 298000,
       "min_reads": 28000,
-      "avg_reads": 72033
+      "avg_reads": 75267
+    },
+    {
+      "category": "历史脑洞",
+      "total_reads": 2157000,
+      "reads_str": "215.7万",
+      "book_count": 30,
+      "max_reads": 395000,
+      "min_reads": 30000,
+      "avg_reads": 71900
     },
     {
       "category": "西方奇幻",
-      "total_reads": 1871000,
-      "reads_str": "187.1万",
+      "total_reads": 1950000,
+      "reads_str": "195.0万",
       "book_count": 30,
-      "max_reads": 198000,
-      "min_reads": 28000,
-      "avg_reads": 62367
+      "max_reads": 202000,
+      "min_reads": 26000,
+      "avg_reads": 65000
     },
     {
       "category": "游戏体育",
-      "total_reads": 1739000,
-      "reads_str": "173.9万",
+      "total_reads": 1689000,
+      "reads_str": "168.9万",
       "book_count": 30,
-      "max_reads": 186000,
-      "min_reads": 27000,
-      "avg_reads": 57967
+      "max_reads": 177000,
+      "min_reads": 28000,
+      "avg_reads": 56300
     },
     {
       "category": "东方仙侠",
-      "total_reads": 1571000,
-      "reads_str": "157.1万",
+      "total_reads": 1469000,
+      "reads_str": "146.9万",
       "book_count": 30,
-      "max_reads": 174000,
-      "min_reads": 24000,
-      "avg_reads": 52367
-    },
-    {
-      "category": "抗战谍战",
-      "total_reads": 1417000,
-      "reads_str": "141.7万",
-      "book_count": 30,
-      "max_reads": 138000,
-      "min_reads": 17000,
-      "avg_reads": 47233
+      "max_reads": 198000,
+      "min_reads": 20000,
+      "avg_reads": 48967
     },
     {
       "category": "历史古代",
-      "total_reads": 1389000,
-      "reads_str": "138.9万",
+      "total_reads": 1323000,
+      "reads_str": "132.3万",
       "book_count": 30,
-      "max_reads": 186000,
-      "min_reads": 16000,
-      "avg_reads": 46300
+      "max_reads": 219000,
+      "min_reads": 14000,
+      "avg_reads": 44100
     },
     {
-      "category": "传统玄幻",
-      "total_reads": 1028706,
-      "reads_str": "102.9万",
+      "category": "抗战谍战",
+      "total_reads": 1318000,
+      "reads_str": "131.8万",
       "book_count": 30,
-      "max_reads": 257000,
-      "min_reads": 9836,
-      "avg_reads": 34290
+      "max_reads": 151000,
+      "min_reads": 14000,
+      "avg_reads": 43933
     },
     {
       "category": "都市修真",
-      "total_reads": 999000,
-      "reads_str": "99.9万",
+      "total_reads": 1109000,
+      "reads_str": "110.9万",
       "book_count": 30,
-      "max_reads": 108000,
-      "min_reads": 14000,
-      "avg_reads": 33300
+      "max_reads": 111000,
+      "min_reads": 15000,
+      "avg_reads": 36967
+    },
+    {
+      "category": "传统玄幻",
+      "total_reads": 979271,
+      "reads_str": "97.9万",
+      "book_count": 30,
+      "max_reads": 238000,
+      "min_reads": 9064,
+      "avg_reads": 32642
     },
     {
       "category": "悬疑灵异",
-      "total_reads": 559437,
-      "reads_str": "55.9万",
+      "total_reads": 585335,
+      "reads_str": "58.5万",
       "book_count": 30,
-      "max_reads": 71000,
-      "min_reads": 4465,
-      "avg_reads": 18648
+      "max_reads": 76000,
+      "min_reads": 4694,
+      "avg_reads": 19511
     },
     {
       "category": "战神赘婿",
-      "total_reads": 301323,
-      "reads_str": "30.1万",
-      "book_count": 22,
-      "max_reads": 115000,
-      "min_reads": 1246,
-      "avg_reads": 13696
+      "total_reads": 237637,
+      "reads_str": "23.8万",
+      "book_count": 23,
+      "max_reads": 107000,
+      "min_reads": 1119,
+      "avg_reads": 10332
     }
   ],
   "top_books": [
@@ -180,164 +180,164 @@
       "title": "我适应一切，什么叫遍地是外挂？",
       "author": "上山打苍蝇",
       "category": "都市高武",
-      "reads": 1064000.0,
-      "reads_str": "106.4万",
+      "reads": 1055000.0,
+      "reads_str": "105.5万",
       "url": "https://fanqienovel.com/page/7707339999452089369"
     },
     {
       "title": "人在漫威，MJ校园系统什么鬼？",
       "author": "死亡的天空",
       "category": "动漫衍生",
-      "reads": 780000.0,
-      "reads_str": "78万",
+      "reads": 834000.0,
+      "reads_str": "83.4万",
       "url": "https://fanqienovel.com/page/7709761517113068606"
-    },
-    {
-      "title": "开局架空班主任，你管这叫八岁？",
-      "author": "水是蓝色的",
-      "category": "都市脑洞",
-      "reads": 461000.0,
-      "reads_str": "46.1万",
-      "url": "https://fanqienovel.com/page/7708114408697777177"
     },
     {
       "title": "你一个厨子怎么混到恋综去了？",
       "author": "墨上人如人",
       "category": "都市脑洞",
-      "reads": 450000.0,
-      "reads_str": "45万",
+      "reads": 458000.0,
+      "reads_str": "45.8万",
       "url": "https://fanqienovel.com/page/7702049232160558142"
+    },
+    {
+      "title": "四合院之回到1949",
+      "author": "合金杠头",
+      "category": "男频衍生",
+      "reads": 414000.0,
+      "reads_str": "41.4万",
+      "url": "https://fanqienovel.com/page/7709330788336012350"
     },
     {
       "title": "综武：武功？我玩数值的！",
       "author": "炒鸡胸",
       "category": "男频衍生",
-      "reads": 424000.0,
-      "reads_str": "42.4万",
+      "reads": 413000.0,
+      "reads_str": "41.3万",
       "url": "https://fanqienovel.com/page/7683396181409418302"
     },
     {
       "title": "我是徐福？开局为始皇炼制不老药",
       "author": "沐人间",
       "category": "历史脑洞",
-      "reads": 365000.0,
-      "reads_str": "36.5万",
+      "reads": 395000.0,
+      "reads_str": "39.5万",
       "url": "https://fanqienovel.com/page/7712101029717756952"
+    },
+    {
+      "title": "开局架空班主任，你管这叫八岁？",
+      "author": "水是蓝色的",
+      "category": "都市脑洞",
+      "reads": 387000.0,
+      "reads_str": "38.7万",
+      "url": "https://fanqienovel.com/page/7708114408697777177"
     },
     {
       "title": "让你文旅宣传，你拍盗笔长白之约",
       "author": "你tm叫夏洛啊",
       "category": "都市脑洞",
-      "reads": 356000.0,
-      "reads_str": "35.6万",
+      "reads": 376000.0,
+      "reads_str": "37.6万",
       "url": "https://fanqienovel.com/page/7701032132272999449"
-    },
-    {
-      "title": "全民领主：我的奖励可以无限领取",
-      "author": "小帅同学66",
-      "category": "都市高武",
-      "reads": 342000.0,
-      "reads_str": "34.2万",
-      "url": "https://fanqienovel.com/page/7714746304596823102"
-    },
-    {
-      "title": "四合院：从接任李云龙职务开始",
-      "author": "手握十万",
-      "category": "男频衍生",
-      "reads": 338000.0,
-      "reads_str": "33.8万",
-      "url": "https://fanqienovel.com/page/7718024442290375705"
-    },
-    {
-      "title": "四合院：抗美回来，入职派出所",
-      "author": "半路徒弟",
-      "category": "男频衍生",
-      "reads": 333000.0,
-      "reads_str": "33.3万",
-      "url": "https://fanqienovel.com/page/7701431589879696409"
-    },
-    {
-      "title": "四合院之回到1949",
-      "author": "合金杠头",
-      "category": "男频衍生",
-      "reads": 322000.0,
-      "reads_str": "32.2万",
-      "url": "https://fanqienovel.com/page/7709330788336012350"
-    },
-    {
-      "title": "全民转职：我觉醒了个帝国太子",
-      "author": "林桐",
-      "category": "都市高武",
-      "reads": 300000.0,
-      "reads_str": "30万",
-      "url": "https://fanqienovel.com/page/7713078220161027097"
     },
     {
       "title": "综武：黄蓉瞎编功法，但我练成了",
       "author": "元元元元糖",
       "category": "男频衍生",
-      "reads": 280000.0,
-      "reads_str": "28万",
+      "reads": 366000.0,
+      "reads_str": "36.6万",
       "url": "https://fanqienovel.com/page/7718333407893146686"
+    },
+    {
+      "title": "四合院：从接任李云龙职务开始",
+      "author": "手握十万",
+      "category": "男频衍生",
+      "reads": 363000.0,
+      "reads_str": "36.3万",
+      "url": "https://fanqienovel.com/page/7718024442290375705"
+    },
+    {
+      "title": "全民转职：我觉醒了个帝国太子",
+      "author": "林桐",
+      "category": "都市高武",
+      "reads": 319000.0,
+      "reads_str": "31.9万",
+      "url": "https://fanqienovel.com/page/7713078220161027097"
     },
     {
       "title": "年代：一秒钟一美元，美利坚神豪",
       "author": "抗战民兵",
       "category": "都市种田",
-      "reads": 274000.0,
-      "reads_str": "27.4万",
+      "reads": 298000.0,
+      "reads_str": "29.8万",
       "url": "https://fanqienovel.com/page/7714353665435241497"
     },
     {
-      "title": "综漫，我那肆意的渣男乐子人生",
-      "author": "喜欢羊肉粉的小陈",
-      "category": "动漫衍生",
-      "reads": 266000.0,
-      "reads_str": "26.6万",
-      "url": "https://fanqienovel.com/page/7579618150333811737"
+      "title": "四合院：抗美回来，入职派出所",
+      "author": "半路徒弟",
+      "category": "男频衍生",
+      "reads": 291000.0,
+      "reads_str": "29.1万",
+      "url": "https://fanqienovel.com/page/7701431589879696409"
     },
     {
       "title": "每秒全属性加一，这求生不烧心",
       "author": "新婚快乐",
       "category": "科幻末世",
-      "reads": 264000.0,
-      "reads_str": "26.4万",
+      "reads": 274000.0,
+      "reads_str": "27.4万",
       "url": "https://fanqienovel.com/page/7706859894795668504"
+    },
+    {
+      "title": "每日情报，我暴富财务自由了",
+      "author": "爆火龙的夏天",
+      "category": "都市脑洞",
+      "reads": 271000.0,
+      "reads_str": "27.1万",
+      "url": "https://fanqienovel.com/page/7695873475407268889"
+    },
+    {
+      "title": "殉国一万次：满朝文武求我别死！",
+      "author": "莫问青莲",
+      "category": "历史脑洞",
+      "reads": 270000.0,
+      "reads_str": "27万",
+      "url": "https://fanqienovel.com/page/7710033625101651006"
+    },
+    {
+      "title": "综漫，我那肆意的渣男乐子人生",
+      "author": "喜欢羊肉粉的小陈",
+      "category": "动漫衍生",
+      "reads": 269000.0,
+      "reads_str": "26.9万",
+      "url": "https://fanqienovel.com/page/7579618150333811737"
+    },
+    {
+      "title": "官场：原来我的身世很不一般！",
+      "author": "剑啸银河",
+      "category": "都市日常",
+      "reads": 266000.0,
+      "reads_str": "26.6万",
+      "url": "https://fanqienovel.com/page/7708594570677718041"
+    },
+    {
+      "title": "不好意思，请离我前男友远点",
+      "author": "二次元的猫",
+      "category": "都市日常",
+      "reads": 263000.0,
+      "reads_str": "26.3万",
+      "url": "https://fanqienovel.com/page/7709708265008925721"
     },
     {
       "title": "影视：从狂飙开始体验人生！",
       "author": "一条被水淹死的鱼",
       "category": "男频衍生",
-      "reads": 263000.0,
-      "reads_str": "26.3万",
+      "reads": 262000.0,
+      "reads_str": "26.2万",
       "url": "https://fanqienovel.com/page/7707245861826202686"
-    },
-    {
-      "title": "化龙后，被女帝捡回圣地了",
-      "author": "思妻念妻不见妻",
-      "category": "玄幻脑洞",
-      "reads": 260000.0,
-      "reads_str": "26万",
-      "url": "https://fanqienovel.com/page/7701559306092563481"
-    },
-    {
-      "title": "财富自由后，回东北猫冬过年",
-      "author": "白马踏歌",
-      "category": "都市日常",
-      "reads": 259000.0,
-      "reads_str": "25.9万",
-      "url": "https://fanqienovel.com/page/7714696939031252030"
-    },
-    {
-      "title": "我成了兽耳娘们的小巫？",
-      "author": "走呗",
-      "category": "传统玄幻",
-      "reads": 257000.0,
-      "reads_str": "25.7万",
-      "url": "https://fanqienovel.com/page/7682352528746368025"
     }
   ],
   "total_categories": 19,
-  "total_books": 562,
+  "total_books": 563,
   "trend_7d": []
 }
